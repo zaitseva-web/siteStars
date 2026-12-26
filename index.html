@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Site Stars</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 </head>
 <header>
 
@@ -13,7 +15,9 @@
     <nav>
         <div>
             <main>
+                <label for="input">Film name</label>
                 <input type="text" id="input" placeholder="Enter movie name...">
+                <label for="range">Rating: <output id="rating-value" for="range">0</output>/5</label>
                 <input type="range" id="range" min="0" max="5" step="0.5" value="0">
                 <button type="submit" id="subm-btn">Log</button>
                 <p id="save-status" aria-live="polite"></p>

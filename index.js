@@ -1,6 +1,7 @@
 const submitButton = document.getElementById('subm-btn');
 const filmNameInput = document.getElementById('input');
 const ratingInput = document.getElementById('range');
+const ratingValue = document.getElementById('rating-value');
 const filmList = document.getElementById('film-list');
 const saveStatus = document.getElementById('save-status');
 
@@ -8,11 +9,17 @@ if (
     submitButton instanceof HTMLButtonElement &&
     filmNameInput instanceof HTMLInputElement &&
     ratingInput instanceof HTMLInputElement &&
+    ratingValue instanceof HTMLOutputElement &&
     filmList instanceof HTMLUListElement &&
     saveStatus instanceof HTMLElement
 ) {
     const storageKey = 'films';
     let films = [];
+
+    ratingValue.value = ratingInput.value;
+    ratingInput.addEventListener('input', () => {
+        ratingValue.value = ratingInput.value;
+    });
 
     function showFilms() {
         filmList.replaceChildren();
